@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+:root {
+  --void: #0a0c0d;
+  --panel: #121516;
+  --panel-raised: #191d1f;
+  --hairline: rgba(237, 240, 240, 0.09);
+  --hairline-strong: rgba(237, 240, 240, 0.16);
+  --text-primary: #edf0f0;
+  --text-secondary: #98a3a3;
+  --text-tertiary: #5c6666;
+
+  --amber: #ffb020;
+  --amber-dim: #8a5f16;
+
+  --risk-low: #35d07f;
+  --risk-moderate: #e8c547;
+  --risk-high: #ff8a3d;
+  --risk-extreme: #ff4d4d;
+
+  --font-display: var(--font-big-shoulders);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-panel: var(--panel);
+  --color-panel-raised: var(--panel-raised);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-amber: var(--amber);
+  --color-amber-dim: var(--amber-dim);
+
+  --color-risk-low: var(--risk-low);
+  --color-risk-moderate: var(--risk-moderate);
+  --color-risk-high: var(--risk-high);
+  --color-risk-extreme: var(--risk-extreme);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--hairline);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Faint tactical grid + noise atmosphere, fixed behind all content */
+.command-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 75%);
+  opacity: 0.5;
+}
+
+.command-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, currentColor 0%, transparent);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-10%);
+  }
+  100% {
+    transform: translateY(110%);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in,
+  .animate-pulse-ring,
+  .animate-scan-sweep {
+    animation: none !important;
+  }
+}
+
+/* Leaflet dark-theme overrides, matching the tactical panel aesthetic */
+.leaflet-container {
+  background: var(--panel);
+  font-family: var(--font-sans);
+}
+
+.leaflet-bar,
+.leaflet-draw-toolbar a,
+.leaflet-control-layers {
+  border-radius: 2px !important;
+  border: 1px solid var(--hairline-strong) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a,
+.leaflet-draw-toolbar a {
+  background-color: var(--panel-raised) !important;
+  color: var(--text-primary) !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--panel) !important;
+}
+
+/* leaflet-draw ships icons as a background-image sprite tuned for a light
+   button; inverting via `filter` (an earlier attempt here) also inverted
+   the dark button background underneath it, washing the icon out to a
+   blank white box. Fix: drop the sprite entirely and draw each tool's
+   icon ourselves via a masked pseudo-element, colored to match the theme. */
+.leaflet-draw-toolbar a {
+  background-image: none !important;
+  position: relative;
+}
+
+.leaflet-draw-toolbar a::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background-color: var(--text-secondary);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.15s ease;
+}
+
+.leaflet-draw-toolbar a:hover::before {
+  background-color: var(--amber);
+}
+
+.leaflet-draw-draw-rectangle::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='14' rx='1.5'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--icon);
+  mask-image: var(--icon);
+}
+
+.leaflet-draw-draw-polygon::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12,3 20,9 17,20 7,20 4,9'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--icon);
+  mask-image: var(--icon);
+}
+
+.leaflet-draw-edit-edit::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l3-1 11-11-2-2L4 18z'/%3E%3Cpath d='M14 6l4 4'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--icon);
+  mask-image: var(--icon);
+}
+
+.leaflet-draw-edit-remove::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16'/%3E%3Cpath d='M9 7V4h6v3'/%3E%3Cpath d='M6 7l1 13h10l1-13'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--icon);
+  mask-image: var(--icon);
+}
+
+.leaflet-disabled::before {
+  opacity: 0.35;
+}
+
+.leaflet-draw-actions a {
+  background-color: var(--panel-raised) !important;
+  color: var(--text-primary) !important;
+  border-radius: 2px !important;
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--panel) 85%, transparent) !important;
+  color: var(--text-tertiary) !important;
+  border-radius: 2px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
+
+.leaflet-tooltip,
+.leaflet-popup-content-wrapper {
+  background: var(--panel-raised) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+/* A dark halo around drawn/highlighted shapes (both the amber draw-tool
+   style and the cyan boundary/saved-area style) so they read clearly
+   against OpenTopoMap's busy, earthy palette — color contrast alone
+   wasn't reliable since terrain colors vary so much underneath. */
+.leaflet-interactive {
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.95));
+}

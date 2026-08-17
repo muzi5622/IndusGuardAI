@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Big_Shoulders, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { DesktopGate } from "@/components/DesktopGate";
 import "./globals.css";
 
 const bigShoulders = Big_Shoulders({
@@ -33,7 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-void text-text-primary">
         <div className="command-atmosphere" aria-hidden="true" />
-        <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+        <div className="relative z-10 flex flex-1 flex-col">
+          <DesktopGate>{children}</DesktopGate>
+        </div>
       </body>
     </html>
   );

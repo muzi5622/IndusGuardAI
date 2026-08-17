@@ -49,7 +49,7 @@ export function MapPanel() {
 
   return (
     <div
-      className="animate-rise-in relative flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-[3px] border border-hairline bg-panel-raised"
+      className="animate-rise-in relative flex h-full flex-col overflow-hidden rounded-[3px] border border-hairline bg-panel-raised"
       style={{ animationDelay: "160ms" }}
     >
       <div className="flex items-center justify-between border-b border-hairline px-5 py-3">

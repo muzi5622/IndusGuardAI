@@ -3,6 +3,7 @@ import type { IncidentSummary } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { AreaSwitcher } from "./AreaSwitcher";
 import { LiveClock } from "./LiveClock";
+import { LayoutEditToggle } from "./LayoutEditToggle";
 
 const STATUS_COLOR: Record<IncidentSummary["status"], string> = {
   ACTIVE: "var(--risk-extreme)",
@@ -54,6 +55,8 @@ export function Header({ incident }: { incident: IncidentSummary }) {
             Demo Data
           </span>
         )}
+
+        <LayoutEditToggle />
       </div>
     </header>
   );

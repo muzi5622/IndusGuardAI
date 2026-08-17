@@ -9,6 +9,7 @@ import { DrawControl } from "./DrawControl";
 import { BoundaryLayer } from "./BoundaryLayer";
 import { PopulationLayer } from "./PopulationLayer";
 import { RoadsLayer, type RoadsStatus } from "./RoadsLayer";
+import { RegionBoundsGuard } from "./RegionBoundsGuard";
 
 // Mingora, Swat — matches the demo incident location.
 const SWAT_CENTER: [number, number] = [34.7717, 72.3604];
@@ -61,6 +62,7 @@ export function InteractiveMap({
         attribution='Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
         maxZoom={17}
       />
+      <RegionBoundsGuard bounds={REGION_BOUNDS} />
       {showPopulation && <PopulationLayer selectedShapeId={selectedShapeId} />}
       {showRoads && <RoadsLayer refreshToken={roadsRefreshToken} onStatusChange={onRoadsStatusChange} />}
       <DrawControl onChange={onDrawChange} activeSource={activeSource} />
